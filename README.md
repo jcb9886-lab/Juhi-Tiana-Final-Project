@@ -1,19 +1,22 @@
 # Predicting Airline Domestic Net Income Margins
 
+
 **Introduction**
 
 Research Question: To what extent can airlines' quarterly domestic net income margin be predicted using operational performance indicators, and which factors best predict changes in profitability?
 We chose this research question as during a conversation about airline prices, Tiana and I wondered what exactly are the factors that make an airline profitable. We thought this was especially relevant given how high fuel costs have been recently. Our results indicate that Ridge Regression with airline-specific effects provides the strongest predictive performance, suggesting that accounting for differences between individual airlines is important when forecasting profitability.
 
+
 **Data Description**
+
 For this project, we use quarterly financial and operational data from the Bureau of Transportation Statistics (BTS), specifically the T-100 Domestic Segment dataset and Form 41, Schedule P-1.2. Our analysis examines the relationship between airlines' domestic performance in operations and profitability. Rather than focusing on one airline, we include multiple U.S. carriers to compare patterns across airlines and account for differences between mainline and regional carriers. Our final cleaned dataset contains 354 airline quarter observations across 25 airlines. Our dependent variable is domestic net income margin, calculated by dividing domestic net income by domestic operating revenue and multiplying by 100 to make it a percentage. This measures profitability relative to the size of an airline's domestic operations.
 We developed six operational predictors from the T-100 data:
-Load Factor: Percentage of available seat capacity occupied by passengers.
-Stage Length: Average distance flown, measured using available seat-miles divided by seats.
-Aircraft Gauge: Average number of seats per completed departure.
-Completion Rate: Percentage of scheduled departures that were completed.
-Block Hours per Departure: Average time between an aircraft leaving and returning to the gate for each completed departure.
-Ground Time Share: Proportion of block time spent on the ground rather than in the air.
+1. Load Factor: Percentage of available seat capacity occupied by passengers.
+2. Stage Length: Average distance flown, measured using available seat-miles divided by seats.
+3. Aircraft Gauge: Average number of seats per completed departure.
+4. Completion Rate: Percentage of scheduled departures that were completed.
+5. Block Hours per Departure: Average time between an aircraft leaving and returning to the gate for each completed departure.
+6. Ground Time Share: Proportion of block time spent on the ground rather than in the air.
 We also included airline size, measured as the natural logarithm of available seat miles, a regional carrier indicator, and quarterly indicators to account for seasonal differences. Before modeling, we cleaned and merged the datasets, removed observations with missing values or non-comparable financial and operational data, and addressed extreme values in the completion rate and net margin variables.
 
 5. Models and Methods
