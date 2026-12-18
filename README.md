@@ -1,6 +1,7 @@
 Predicting Airline Domestic Net Income Margins
 
-1. Introduction
+# Introduction
+
 Research Question: To what extent can airlines' quarterly domestic net income margin be predicted using operational performance indicators, and which factors best predict changes in profitability?
 We chose this research question as during a conversation about airline prices, Tiana and I wondered what exactly are the factors that make an airline profitable. We thought this was especially relevant given how high fuel costs have been recently. Our results indicate that Ridge Regression with airline-specific effects provides the strongest predictive performance, suggesting that accounting for differences between individual airlines is important when forecasting profitability.
 
