@@ -17,23 +17,32 @@ We developed six operational predictors from the T-100 data:
 4. Completion Rate: Percentage of scheduled departures that were completed.
 5. Block Hours per Departure: Average time between an aircraft leaving and returning to the gate for each completed departure.
 6. Ground Time Share: Proportion of block time spent on the ground rather than in the air.
+
 We also included airline size, measured as the natural logarithm of available seat miles, a regional carrier indicator, and quarterly indicators to account for seasonal differences. Before modeling, we cleaned and merged the datasets, removed observations with missing values or non-comparable financial and operational data, and addressed extreme values in the completion rate and net margin variables.
 
-5. Models and Methods
+
+**Models and Methods**
+
 We first conducted exploratory data analysis to understand the distribution of domestic net income margins, compare regional and mainline carriers, examine trends over time, and explore relationships between operational indicators and profitability. We used histograms, boxplots, time series plots, and scatterplots to identify patterns that could inform our model selection.
 We compared four predictive models against a benchmark model:
-Baseline Model: Predicts each airline's margin using its margin from the same quarter in the previous year.
-Linear Regression: Estimates a linear relationship between operational indicators and net income margin across all airlines.
-Ridge Regression with Airline Effects: Uses regularization to reduce overfitting while incorporating airline-specific effects to account for differences between carriers.
-Random Forest: Combines multiple decision trees to identify potentially complex and nonlinear relationships.
-Gradient Boosting: Builds decision trees sequentially, with each tree attempting to improve on the predictions of the previous ones.
+1. Baseline Model: Predicts each airline's margin using its margin from the same quarter in the previous year.
+2. Linear Regression: Estimates a linear relationship between operational indicators and net income margin across all airlines.
+3. Ridge Regression with Airline Effects: Uses regularization to reduce overfitting while incorporating airline-specific effects to account for differences between carriers.
+4. Random Forest: Combines multiple decision trees to identify potentially complex and nonlinear relationships.
+5. Gradient Boosting: Builds decision trees sequentially, with each tree attempting to improve on the predictions of the previous ones.
+
 To evaluate predictive performance, we used a chronological train-test split rather than a random split. Models were trained on earlier quarters and tested on the final four quarters of the dataset, 2025 Q4 through 2026 Q3. 
 We evaluated model performance using mean squared error (MSE), root mean squared error (RMSE), and R². We also examined the coefficients of Ridge Regression to understand which predictors contributed most to the model’s performance. Finally, we conducted a fixed-effects regression to examine the relationships between operational indicators and profitability while accounting for airline specific differences and seasonality.
 
-7. Results and Interpretation
+
+**Results and Interpretation**
+
 Ridge Regression with airline effects was the strongest-performing model, achieving an MSE of 155.9, an R² of 0.40, and an RMSE of approximately 12.5 percentage points. This outperformed the previous year baseline, which had an RMSE of approximately 16.5 percentage points.
 The tree-based models also performed better than the baseline. Gradient Boosting achieved an R² of 0.26, while Random Forest achieved an R² of 0.22. On the other hand, Linear Regression performed worse than the baseline with an R² of -0.15.
 These findings suggest that operational indicators can help predict airline profitability but a linear relationship across all airlines does not capture differences between carriers. However, the best model still leaves a substantial amount of variation unexplained. This is likely because net income is influenced by factors beyond operational performance, including fuel prices and one-time financial commitments.
-8. Conclusion and Next Steps
+
+
+**Conclusion and Next Steps**
+
 Overall, our analysis demonstrates that operational performance indicators provide useful information for predicting quarterly domestic net income margins across U.S. airlines. Ridge Regression with airline effects performed best, highlighting the importance of accounting for differences between individual carriers when modeling profitability.
 There are several opportunities to improve the analysis. In the future we could incorporate additional market variables such as fuel prices or fares. A longer historical dataset could also help improve model reliability and capture a wider range of economic and industry conditions. Of note is that this is purely observational data so we predict there is an association between these factors and profitability. 
